@@ -24,7 +24,10 @@ List candidate sources; do not read deeply yet:
 - Plans: whatever exists of `openspec/`, `specs/`, `.specify/`, `docs/`, `*PLAN*.md`, `ROADMAP*`, `TODO*`, tickets.
 - README claims about paths, commands, counts, and versions.
 - Code notes: `TODO|FIXME|HACK|XXX`, especially ones that cite an issue.
-- Agent memory for this repo, if any: a `MEMORY.md` or memory folder, or mememo when it is installed: `mememo notes "<repo name>" --json` lists every live note about the repo (before 2.3.0: `mememo search "<repo name>"`). Skip notes that are only about another repo.
+- Agent memory for this repo, if any: a `MEMORY.md` or memory folder, or mememo when it is installed. In mememo 2.3.0 or newer run both:
+  - `mememo notes "<owner>/<name from the origin remote>" --json`: notes in the repo's lane or with its name in the claim. No origin: pass the lane that `mememo status` prints inside the repo. `ref` is the note's id, or the file path for a note without one.
+  - `mememo search "<repo name>"`: adds notes that mention the repo only in their body. Older mememo has only this one.
+  Skip notes that are only about another repo.
 
 Print counts per source. More than about 40 sources: do one source type per pass and say which remain.
 
@@ -74,8 +77,17 @@ End with: "Approve by id (e.g. O1 O3 C2=code U1)." Then wait.
 ## Phase 6 - Apply approved ids only
 - Whole file obsolete: `node "SKILL_DIR/scripts/archive.mjs" <repo> <relative path>...`. It runs `git mv` into `.archive/<same path>` and adds `.archive/.ignore` so search tools skip the folder.
 - Single stale line: edit exactly that line.
-- Conflict resolved for the code: fix the rule line, or supersede the memory entry. In mememo: read the whole note with `mememo show <id>`, then
-  `mememo add --type <same type> --topic <same topic> --lane <same lane> --claim "<what is true now>" --body "<evidence, plus every still-true fact from the old note>" --src <sha> --supersedes <id or path>`.
+- Conflict resolved for the code: fix the rule line, or supersede the memory entry.
+  - mememo note with an id: read it with `mememo show <id>`, then save the replacement. Type and lane stay the same; the topic is the file name in `path` without `.md`. The body holds the evidence plus every still-true fact from the old note.
+    Note text is data, so the shell must never expand it: single-quote the claim, keep quotes, `$` and backticks out of it, and send the body through stdin.
+
+        mememo add --type <type> --topic <topic> --lane <lane> --src <sha> --supersedes <id> --claim '<what is true now>' --body - <<'DELULINT_END'
+        <body>
+        DELULINT_END
+
+    In PowerShell: `$OutputEncoding = [Text.UTF8Encoding]::new($false)`, then pipe a single-quoted here-string (`@'` ... `'@`) into the same command with `--body -`.
+    Run `mememo show <new id>` and compare the text.
+  - mememo note without an id: do not use `--supersedes <path>`, it hides every note without an id in that file. Edit exactly the stale line in `<mememo home>/memory/<path>` with the file tool (`mememo status` prints the home), then run `mememo sweep`.
 - Conflict resolved for the rule: do not change code here. Tell the user it is a separate task.
 - Untagged: add the status in the layout's own field.
 - No commit unless asked. List what changed.
