@@ -24,11 +24,7 @@ List candidate sources; do not read deeply yet:
 - Plans: whatever exists of `openspec/`, `specs/`, `.specify/`, `docs/`, `*PLAN*.md`, `ROADMAP*`, `TODO*`, tickets.
 - README claims about paths, commands, counts, and versions.
 - Code notes: `TODO|FIXME|HACK|XXX`, especially ones that cite an issue.
-- Agent memory for this repo, if any: a `MEMORY.md` or memory folder, or mememo when it is installed. In mememo 2.3.0 or newer do both:
-  - `mememo notes "<owner>/<name from the origin remote>" --json`: notes in the repo's lane or with its name in the claim. No origin: pass the lane that `mememo status` prints inside the repo. `ref` is the note's id, or the file path for a note without one.
-  - Then grep every `.md` under `<mememo home>/memory` (`mememo status` prints the home) for the repo name. `mememo notes` does not read bodies and `mememo search` cuts its list, so only this finds every note that mentions the repo just in its body. Drop a note whose id appears in another note's `supersedes:`.
-  Older mememo has no `notes` command: use the grep alone.
-  Skip notes that are only about another repo.
+- Agent memory for this repo, if any: a `MEMORY.md` or memory folder, or mememo 2.3.0 or newer when it is installed: `mememo notes "<owner>/<name from the origin remote>" --json --mentions` lists every live note about the repo or naming it. No origin: run it for the lane that `mememo status` prints inside the repo, and again for the folder name. `ref` is the note's id, or the file path for a note without one. Skip notes that are only about another repo. Older mememo: `mememo search "<repo name>"`, and say in the report that memory was only sampled.
 
 Print counts per source. More than about 40 sources: do one source type per pass and say which remain.
 

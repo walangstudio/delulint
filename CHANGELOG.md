@@ -2,7 +2,7 @@
 
 ## 0.1.2 - 2026-12-08
 
-- With mememo 2.3.0 or newer, inventory lists the repo's notes with `mememo notes`, plus a grep of the memory files for notes that only mention it in their body.
+- With mememo 2.3.0 or newer, inventory lists every live note about the repo, or naming it, with `mememo notes --mentions`.
 - Spell out how an approved finding changes a mememo note: a note with an id is superseded and its text never passes through shell expansion; in a note without an id only the stale line is edited, so other notes in that file stay visible.
 
 ## 0.1.1 - 2026-11-20
