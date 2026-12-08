@@ -1,6 +1,6 @@
 # delulint
 
-![tests](https://img.shields.io/badge/tests-9%20passing-brightgreen) ![version](https://img.shields.io/badge/version-0.1.1-blue)
+![tests](https://img.shields.io/badge/tests-9%20passing-brightgreen) ![version](https://img.shields.io/badge/version-0.1.2-blue)
 
 delulint lints your repo's delusions: the notes, plans, specs, and agent instructions that no longer match the code.
 
