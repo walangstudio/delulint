@@ -24,7 +24,7 @@ List candidate sources; do not read deeply yet:
 - Plans: whatever exists of `openspec/`, `specs/`, `.specify/`, `docs/`, `*PLAN*.md`, `ROADMAP*`, `TODO*`, tickets.
 - README claims about paths, commands, counts, and versions.
 - Code notes: `TODO|FIXME|HACK|XXX`, especially ones that cite an issue.
-- Agent memory for this repo, if any: a `MEMORY.md` or memory folder, or `mememo search "<repo name>"` when `mememo` is installed.
+- Agent memory for this repo, if any: a `MEMORY.md` or memory folder, or mememo when it is installed: `mememo notes "<repo name>" --json` lists every live note about the repo (before 2.3.0: `mememo search "<repo name>"`). Skip notes that are only about another repo.
 
 Print counts per source. More than about 40 sources: do one source type per pass and say which remain.
 
@@ -74,7 +74,8 @@ End with: "Approve by id (e.g. O1 O3 C2=code U1)." Then wait.
 ## Phase 6 - Apply approved ids only
 - Whole file obsolete: `node "SKILL_DIR/scripts/archive.mjs" <repo> <relative path>...`. It runs `git mv` into `.archive/<same path>` and adds `.archive/.ignore` so search tools skip the folder.
 - Single stale line: edit exactly that line.
-- Conflict resolved for the code: fix the rule line, or supersede the memory entry.
+- Conflict resolved for the code: fix the rule line, or supersede the memory entry. In mememo: read the whole note with `mememo show <id>`, then
+  `mememo add --type <same type> --topic <same topic> --lane <same lane> --claim "<what is true now>" --body "<evidence, plus every still-true fact from the old note>" --src <sha> --supersedes <id or path>`.
 - Conflict resolved for the rule: do not change code here. Tell the user it is a separate task.
 - Untagged: add the status in the layout's own field.
 - No commit unless asked. List what changed.

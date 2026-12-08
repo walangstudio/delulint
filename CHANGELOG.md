@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-12-08
+
+- With mememo 2.3.0 or newer, inventory lists every live note about the repo (`mememo notes`) instead of searching for its name.
+- Spell out how an approved finding replaces a mememo note without losing its still-true facts.
+
 ## 0.1.1 - 2026-11-20
 
 - Give every claim a neutral `check:` line, so the verifier tests whether a TODO's work is done, a plan was dropped, or a rule is followed, not whether the text exists.
